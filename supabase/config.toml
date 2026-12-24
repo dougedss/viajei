@@ -561,6 +561,9 @@ enabled = true
 project_id = "iihwideuknnrpvtczxjs"
 
 [remotes.production.auth]
+# app fechado: conta nova só pelo dono, no painel (Authentication → Add user). Decisão de 24/12/2026.
+# No local e na CI o cadastro segue aberto (a configuração base), para os testes.
+enable_signup = false
 site_url = "https://viajei-mauve.vercel.app"
 # produção e os previews da Vercel (mesmo projeto Supabase): o link do e-mail volta para a origem que o pediu
 additional_redirect_urls = [

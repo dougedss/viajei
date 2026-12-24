@@ -40,7 +40,7 @@ Conferida em 24/12/2026. Cada linha: `ok`, `falta` ou `não vale` (pela classe o
 | Receita | ok | só o custo por uso vale; está em `README.md`, seção Custos |
 | Engenharia | falta | o estado num arquivo do git; `.claude/commands/ideia.md` fora do git |
 | Qualidade | falta | revisão do diff antes do merge, main protegida, produção presa à CI, laboratório da produção vermelho |
-| Segurança e LGPD | falta | cadastro aberto sem aviso de privacidade; mapa de dados; canal do titular; excluir a conta; classificação de risco; plano de incidente |
+| Segurança e LGPD | falta | aviso de privacidade (o cadastro foi fechado em 24/12/2026); mapa de dados; canal do titular; excluir a conta; classificação de risco; plano de incidente |
 | Operação e Custo | falta | backup e restauração; fatura conferida no mês |
 
 ### Item por item
@@ -91,7 +91,7 @@ Conferida em 24/12/2026. Cada linha: `ok`, `falta` ou `não vale` (pela classe o
 
 ## Pendências, na ordem
 
-1. **Risco no ar.** A produção aceita cadastro de qualquer pessoa e não tem aviso de privacidade, canal do titular nem exclusão de conta. O app guarda contatos, e-mail de convidado, reservas e e-mails encaminhados, fotos e o rastro de GPS, e manda texto e anexos à Anthropic. Evidência: `supabase/config.toml:178` (`enable_signup = true`), que o `config push` aplica no hospedado (`README.md:191`); a rota `/criar-conta` (`README.md:83`). Não conferi o hospedado nem se há conta de fora. Conter: `enable_signup = false` e `pnpm remote:config-push`, depois do `remote:config-diff`, sem apagar dado; antes, conferir o que acontece com o convite a quem ainda não tem conta. A exceção dos termos do Google se apoia em o app ser fechado ("é apenas para nós usar"). · Segurança e LGPD · já, pela sessão principal com o Douglas
+1. **Cadastro fechado em 24/12/2026, por decisão do Douglas.** A produção aceitava cadastro de qualquer pessoa (conferido no painel: 4 contas) num app que é só para uso próprio. Fechado no painel do hospedado e em `supabase/config.toml` (`[remotes.production.auth]`, `enable_signup = false`), para o `config push` não reabrir; no local e na CI segue aberto. Convidado sem conta não consegue mais se cadastrar em `/criar-conta`: a conta dele é criada pelo Douglas no painel, e o convite é reivindicado no primeiro acesso. Falta: tirar ou explicar a rota `/criar-conta` na produção, e os itens 2 a 4. · Segurança e LGPD · fase de adequação
 2. `docs/dados-pessoais.md`: as tabelas com dado de pessoa (de `profiles` a `received_reservations`, `trip_tracks`, `push_subscriptions`, `ai_imports`), quem vê, quanto tempo fica, e os operadores (Supabase, Vercel, Anthropic, Google, Geoapify, o Resend da empresa no SMTP do Auth, o Resend do recebimento, OpenStreetMap e BrasilAPI pelo aparelho). · Segurança e LGPD · fase de adequação, antes da 29
 3. Aviso de privacidade, canal do titular, e ver, exportar, corrigir e excluir a conta, com teste. · Segurança e LGPD · fase de adequação
 4. Classificação de risco, decisão sobre menores, plano de incidente e política de segurança de uma página. · Segurança e LGPD · fase de adequação
