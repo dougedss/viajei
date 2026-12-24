@@ -99,14 +99,13 @@ Conferida em 24/12/2026. Cada linha: `ok`, `falta` ou `não vale` (pela classe o
 6. `.claude/settings.json` no git com o bloqueio de `.env*`, para valer em qualquer máquina. · Segurança e LGPD · fase de adequação
 7. A main só por pull request, com a revisão do diff por contexto limpo (`/code-review`; em zona de risco, também `/security-review`), e o avanço direto do commit que a CI testou. · Qualidade · fase de adequação
 8. Proteger a main e prender a publicação da Vercel à CI; se o GitHub recusar a proteção, registrar a recusa aqui. · Qualidade · fase de adequação
-9. `.claude/rules/gestores.md` no `.prettierignore`: a cópia do núcleo é exata e não segue o formato do prettier, que a CI confere. · Qualidade · antes do merge desta adesão
-10. O laboratório da produção está vermelho em 20 das 32 execuções desde 23/11 (`gh run list --workflow lab.yml`). Nas 17 em que o log diz o que falhou: `lighthouse` em 12 e `app_email_recebido` em 4 (em 23/12, dois cartões com o mesmo nome na caixa do lab-a). Teste instável é defeito. · Qualidade · primeiro item da 29
-11. Backup do banco escrito e restauração testada (Supabase, plano Free). · Operação e Custo · fase de adequação
-12. O aviso de falha depende do agendado do laboratório: confirmar na documentação do GitHub de hoje se o agendado de repositório público para sozinho depois de um tempo sem commit (não conferi), e ter um aviso que não dependa dele. · Operação e Custo · fase de adequação
-13. Conferir a fatura no mês (Google Cloud, Anthropic, Vercel, Supabase) e anotar aqui. · Operação e Custo · todo mês
-14. `docs/tese.md` de cinco linhas: para quem (o Douglas) e que dor. · Produto · fase de adequação
-15. O estado num arquivo do git: a fase em curso, a próxima (29), as branches `fase-26-sushi` e `fase-sushi` fora da main, as branches remotas das fases fechadas, o relatório da 28 e as pendências do Douglas. · Engenharia · fase de adequação
-16. `.claude/commands/ideia.md` no git; o `.env.example` modificado na pasta do projeto desde a fase 23 fica com o Douglas. · Engenharia · fase de adequação
+9. O laboratório da produção está vermelho em 20 das 32 execuções desde 23/11 (`gh run list --workflow lab.yml`). Nas 17 em que o log diz o que falhou: `lighthouse` em 12 e `app_email_recebido` em 4 (em 23/12, dois cartões com o mesmo nome na caixa do lab-a). Teste instável é defeito. · Qualidade · primeiro item da 29
+10. Backup do banco escrito e restauração testada (Supabase, plano Free). · Operação e Custo · fase de adequação
+11. O aviso de falha depende do agendado do laboratório: confirmar na documentação do GitHub de hoje se o agendado de repositório público para sozinho depois de um tempo sem commit (não conferi), e ter um aviso que não dependa dele. · Operação e Custo · fase de adequação
+12. Conferir a fatura no mês (Google Cloud, Anthropic, Vercel, Supabase) e anotar aqui. · Operação e Custo · todo mês
+13. `docs/tese.md` de cinco linhas: para quem (o Douglas) e que dor. · Produto · fase de adequação
+14. O estado num arquivo do git: a fase em curso, a próxima (29), as branches `fase-26-sushi` e `fase-sushi` fora da main, as branches remotas das fases fechadas, o relatório da 28 e as pendências do Douglas. · Engenharia · fase de adequação
+15. `.claude/commands/ideia.md` no git; o `.env.example` modificado na pasta do projeto desde a fase 23 fica com o Douglas. · Engenharia · fase de adequação
 
 ## Propostas para o padrão
 
